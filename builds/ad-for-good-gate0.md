@@ -2,18 +2,98 @@
 
 20 Dec 2026 · draft for Alexander · nothing has been collected
 
-## Status: first pass done, verification not finished
+## Status: first pass done, key claims re-checked once the network opened (see the update below)
 
 The research covered every item in the brief. Two limits in this cloud session stopped it from confirming most findings.
 
 1. **The session's network blocks almost every site this work needs.** That includes every state AG and Secretary of State site, every charity site, 1% for the Planet, the press wires, Apple's podcast charts and the legal charts by Perlman & Perlman and Harbor Compliance. No page could be opened directly and no robots.txt could be read. **Every fact below comes from search-engine snippets of the cited pages** unless it is marked otherwise.
 2. **The session's web-search limit (200 searches, shared by all research agents) ran out.** About 25 states and about 70 charities were never searched one by one. They are marked "unconfirmed" or "not searched", not guessed.
 
-**To finish Gate 0** I need the network opened for this repository's work (I am proposing a separate environment for it, see "Network" below). Then I re-run the unconfirmed rows once the search limit refills, at a handful of requests per site, one every two seconds. That is about one more working session. Nothing in the plan below changes unless those checks overturn a finding. The places where they could are flagged.
+**Since then** you approved a separate environment with 20 named hosts, and I re-checked the most important claims directly. **The update below takes precedence over sections 2–7 wherever they disagree.** The biggest changes: California becomes an easy source, 1% for the Planet cannot be scripted, Apple's chart endpoints are off-limits, and the 5,000 target is unlikely without a 1% for the Planet list.
 
 Confirmed decisions (from your brief): all causes, education first; $200 cap; one Google Sheet plus a CSV in `data/`; prediction markets excluded with betting; alcohol is Policy check; paid podcast database only if the free methods find fewer than 300 brands; target 5,000 passing policy, with 1,000 scoring 4–5.
 
 File locations: this session runs in the cloud repo, not on your VPS. `~/LaughApp/...` maps to this repository: the spec and seed are in `specs/`, this report is `builds/ad-for-good-gate0.md`, and the CSV will go in `data/`.
+
+
+## Update after the network was opened (20 Dec 2026)
+
+You approved a new environment, `laughapp-podcast-outreach`, which allows 20 named hosts. I then checked the key claims directly, at one request every two seconds or slower where a site asks for that. Pages are cached in the session scratchpad. **Five findings change the plan:**
+
+1. **California is now an easy source (A4).** The AG publishes a yearly CSV of fundraiser campaigns at https://oag.ca.gov/charities/reports (`ag-pf-2019.csv` to `ag-pf-2024.csv`). It includes every registered **"Commercial Coventurer"** campaign, with company, charity, city and state, revenue, amount paid to the charity and percentage. It has **no officer names**. Campaigns per year: 2019: 120, 2020: 153, 2021: 120, 2022: 98, 2023: 77, 2024: 63. That is **103 distinct companies from 2019 to 2024**, for example Clif Bar, Build-A-Bear, Aveda, Benefit Cosmetics, Farmgirl Flowers, Hint, David Yurman, El Pollo Loco and Ace Hardware. Some will be Policy check (wineries and spirits) or Excluded (a check-cashing chain). robots.txt allows these files and sets **Crawl-delay: 10**, which I followed. The new Registry Search Tool and Online Filing Service run on `ca-rcf.evokeplatform.com`, which is not on the allowlist yet. It could add filers from 2025–2026.
+2. **1% for the Planet's directory forbids automated reading (A2).** Its robots.txt is `User-agent: * / Allow: /$ / Disallow: /`, so only the homepage may be read. **A2 cannot be scripted.** That was the largest single source (1,200–2,000 brands). Options, for you to choose:
+   - (a) **you** export or browse it yourself, or ask 1% for the Planet for a member list. That is your contact, not the agent's, because the agent does no outreach.
+   - (b) find members from their own pages and press releases ("member of 1% for the Planet") through search. This yields far fewer.
+   - (c) drop A2.
+3. **Apple's chart and lookup endpoints are disallowed (Segment B, step 1).** `itunes.apple.com/robots.txt` disallows `/*/rss/*` and `/*/lookup?` for all agents. Spotify bars scraping. The show list will instead come from:
+   - your Drive lists (about 250 shows);
+   - published rankings (Edison, Podtrac, Podscribe);
+   - **Podcast Index**, which is free but needs your own API key;
+   - reading the Apple and Spotify comedy charts by hand once.
+4. **Several sites block automated clients outright**, with an "Access Denied" page from their bot protection, even for robots.txt: **GlobeNewswire, Red Cross, BCRF, mass.gov and the Tennessee Secretary of State.** Under the rules (no workarounds) these are **manual only**. That cuts A3 to PR Newswire RSS, Business Wire RSS and 3BL, and makes BCRF (one of the richest A1 pages) manual.
+5. **Perlman & Perlman's robots.txt disallows Claude's user agents** (ClaudeBot, Claude-Web, anthropic-ai). I did not open their 50-state chart. Harbor Compliance allows all agents, and its chart (revised 11 Dec 2026) was used instead; see below.
+
+**Other checks**
+- **PR Newswire:** robots.txt disallows `/search/` and sets **Crawl-delay: 30**. Together with its terms, that means no scripted search; RSS only, every 30 seconds.
+- **American Cancer Society promotions page:** confirmed. About 6 current promotions, with mechanics such as Cascade's $5 per Pink Cart and Henley Pacific / Sunshine Lubes round-ups.
+- **Feeding America current promotions:** confirmed. About 10 current promotions, with mechanics:
+  - Crate & Barrel/CB2 checkout donations
+  - Cheesecake Factory $0.25 a slice
+  - Tyson Foods 10 lb of protein per item
+  - Elara Brands
+  - IHOP
+  - Simek's
+  - cuddle+kind 10 meals per doll
+  - BoxLunch 1 meal per $10
+  - Plexus 10 meals per bag. **Plexus is a multi-level marketing company, so it is Excluded**, which is a good test of the filter.
+- **New York's registry search** (charities-search.ag.ny.gov): robots.txt allows all agents.
+- **Harbor Compliance:** robots.txt allows all agents.
+- **GDELT API:** the connection dropped twice. Unconfirmed.
+- **3BL:** `/news` returns 404; the right listing path still has to be found.
+
+### State survey, completed from Harbor Compliance (secondary source, revised 11 Dec 2026)
+
+Harbor Compliance's chart covers all 51 jurisdictions. It lists **12 with commercial coventurer requirements**:
+
+| State | Licence | Bond | Contract filing | Financial report |
+|---|---|---|---|---|
+| Alabama | Yes ($100) | $10,000 | Yes | Yes |
+| Arkansas | – | – | Yes | – |
+| California | Yes ($500) | – | – | Yes (CT-6CF, per campaign) |
+| Connecticut | – | – | Yes | – |
+| Georgia | – | – | Yes | – |
+| Hawaii | – | – | Yes | – |
+| Illinois | Yes ($15) | – | – | – |
+| Massachusetts | Yes ($200) | $25,000 | Yes | Yes |
+| Mississippi | Yes ($0) | – | Yes | Yes |
+| New Hampshire | – | – | Yes | – |
+| New Jersey | – | – | Yes ($30) | Yes ($10) |
+| South Carolina | Yes ($50) | – | Yes | Yes |
+
+The other 39 (including DC and New York) are "Not required" in Harbor's chart. Tennessee is listed as no registration, although its statute requires a per-campaign agreement filing (T.C.A. 48-101-519, from the earlier search). This settles the "requires registration" column for every state that was unconfirmed. Source: https://www.harborcompliance.com/information/commercial-coventurers-registration-licensing
+
+**Public search still unchecked** for Alabama, Mississippi, Hawaii, Illinois, Connecticut, Georgia and Arkansas: their hosts are not on the allowlist. California's CSV is the only confirmed bulk source. Contract-filing states usually file under each charity, as Massachusetts does, so I expect manual access at best. **Recommendation:** use California now. Test Alabama, Mississippi and Illinois (licensing states, so most likely to list companies) if you approve those hosts.
+
+### Revised volume check
+
+| Source | After dedupe and policy (est.), revised |
+|---|---|
+| Seed | 93 |
+| A1 charities (minus bot-blocked pages; BCRF and Red Cross by hand) | 900–1,600 |
+| A2 1% for the Planet | **0 by script.** 1,100–1,800 only if you supply the list (option a); about 100–300 with option b |
+| A3 press releases (PRN and Business Wire RSS, 3BL, charity seasonal releases) | 400–1,000 |
+| A4 California CSV | **about 60–80** (103 companies, minus non-consumer and policy) |
+| A5 case studies | about 40 |
+| A6 B Corp (data.world, if approved) | 500–800 |
+| A8 teacher discounts | 200–500 |
+| Segment B | 300–500 |
+| **Total** | **about 2,600–4,900 without A2's list; 3,600–6,400 with it** |
+
+**Honest read:** without the 1% for the Planet list, **5,000 is unlikely**. The realistic ceiling is about 3,000–4,500. With the list it is reachable. 1,000 scoring 4–5 still looks reachable either way. The pilot will measure it.
+
+### Network hosts still needed (to ask before the pilot)
+
+`ca-rcf.evokeplatform.com`; the charity hosts in appendix B; feed hosts for Segment B (Megaphone, ART19, Simplecast, Acast, Omny, Libsyn and others); `api.podcastindex.org`; `feeds.businesswire.com`; `data.world`; `www.podmerse.com`. That is more than a 20-host list holds, so I will propose **unrestricted network for the `laughapp-podcast-outreach` environment only**. robots.txt, terms and the request-rate rules still apply to every site.
 
 ---
 
@@ -33,7 +113,7 @@ File locations: this session runs in the cloud repo, not on your VPS. `~/LaughAp
 
 ## 2. Fifty-state cause-marketing registry survey (Priority 1)
 
-### Summary
+### Summary (first pass; the requirement column is superseded by the Harbor Compliance table in the update above)
 
 - **No state confirmed as "easy"**, meaning a filterable or downloadable list of commercial coventurers (CCVs). That is a finding, not a gap: where registries exist, they mostly file CCV papers under each charity, not as a list of companies.
 - **Registration confirmed:** **California** (annual registration, Form CT-5CF), **Massachusetts** (registration and bond, plus each campaign contract filed within 10 days) and **South Carolina** (annual registration listing each charity under contract).
@@ -176,7 +256,7 @@ All robots.txt and terms entries are **unconfirmed unless quoted**, because the 
 | B2b | Pod Engine transcripts | Transcript search; sponsor detection is in beta | | Adds the brands that show notes miss | Not reviewed | About $67–75 a month, no free tier | Optional, one month |
 | B2c | Paid sponsor database | See section 5 | | | | | Only below 300 brands, per your decision |
 
-### Volume check against the target
+### Volume check against the target (first pass; superseded by the revised check in the update above)
 
 | Source | Gross rows (est.) | After dedupe and policy (est.) |
 |---|---|---|
@@ -274,7 +354,7 @@ All prices come from search results and vendor snippets. Each will be confirmed 
 
 Output: one Google Sheet created through the Sheets connector (the connector could not open your existing sheets, but it can create new ones), plus `data/ad-for-good-leads.csv` in this repository.
 
-### Network
+### Network (done: environment created; see the update above for the next request)
 
 The collection itself needs open access to several hundred sites (one per charity and brand, plus the podcast feed hosts). An allowlist of 20 named hosts cannot cover that. I am proposing a separate personal environment for this repository, so your Default environment stays unchanged. It starts with the 20 hosts needed to finish Gate 0. Before Wave 1 I will ask again, either for unrestricted access on that environment or for a longer host list.
 
@@ -283,11 +363,14 @@ The collection itself needs open access to several hundred sites (one per charit
 ## 8. Decisions I need from you
 
 1. **Approve this Gate 0 report**, or mark what to change.
-2. **Network**: approve the environment card, so I can confirm the unconfirmed rows (Gate 0 is not finished until then).
+2. ~~Network card~~: done.
 3. **Podmerse, $19 for one month**, as a coverage check for Segment B. Yes or no?
 4. **data.world free login** for the B Corp open dataset. Yes, or drop A6?
 5. **Pod Engine**: do you already have an account? If not, should I skip it?
-6. **Public-records requests** for Tennessee, New Hampshire and New Jersey CCV filings: these are not outreach to brands, but they do contact a state office. Yes or no?
+6. **1% for the Planet**: (a) you supply the member list, (b) search-based discovery only, or (c) drop A2?
+7. **Podcast Index API key**: will you register one (free), since Apple's chart and lookup endpoints are off-limits by robots.txt?
+8. **Network**: unrestricted access for the `laughapp-podcast-outreach` environment only, before the pilot?
+9. **Public-records requests** for Tennessee, New Hampshire and New Jersey CCV filings: these are not outreach to brands, but they do contact a state office. Yes or no?
 
 ---
 
